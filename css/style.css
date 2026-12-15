@@ -280,6 +280,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ly-img { position: absolute; inset: 0; overflow: hidden; }
 .ly-shot img { width: 100%; height: 100%; object-fit: cover; }
 .ly-frame::after { content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none; background: linear-gradient(180deg, transparent 60%, rgba(235,226,208,.7) 100%); }
+.ly-portrait .ly-img::before { content: ""; position: absolute; inset: -24px; background: url(../assets/opt/history-portrait-bg.webp) center / cover; filter: sepia(.85) brightness(.7) blur(10px); }
+.ly-portrait .ly-img img { position: relative; object-fit: contain; object-position: 50% 50%; }
 .ly-shot[data-tone="old"] img { filter: sepia(.85) contrast(.95) brightness(.92); }
 .ly-shot[data-tone="aged"] img { filter: sepia(.55) contrast(.97); }
 .ly-shot[data-tone="warm"] img { filter: sepia(.22); }
@@ -480,9 +482,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
   .legacy-stage { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1rem; }
   .legacy-visual { padding: 0; }
-  .ly-frame { height: 27vh; height: 27svh; width: 100%; aspect-ratio: auto; outline-offset: 8px; }
+  .ly-frame { height: 31vh; height: 31svh; width: 100%; aspect-ratio: auto; outline-offset: 8px; }
   .ly-shot figcaption { display: none; }
-  .ly-num { left: auto; right: .5rem; bottom: -.15em; font-size: clamp(3.4rem, 17vw, 4.6rem); }
+  .ly-num { left: .6rem; right: auto; top: .6rem; bottom: auto; font-size: 1.5rem; line-height: 1; letter-spacing: 0; padding: .35rem .6rem .3rem; background: rgba(245,240,230,.9); text-shadow: none; }
+  .ly-frame::after { display: none; }
   .legacy-title { font-size: 1.55rem; }
   .legacy.is-live .legacy-pin { padding: 1.6rem 0 8.5rem; justify-content: flex-start; }
   .legacy.is-live .eras { min-height: 15rem; }
